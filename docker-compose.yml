@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  nginx:
+    build: ./nginx
+    ports:
+      - "8080:8080"
+    depends_on:
+      - server1
+      - server2
+
+  server1:
+    build: ./server1
+    volumes:
+      - ./server1/index.html:/var/www/html/index.html
+    expose:
+      - 5001:5001
+
+  server2:
+    build: ./server2
+    volumes:
+      - ./server2/index.html:/var/www/html/index.html
+    expose:
+      - 5002:5002
+  
